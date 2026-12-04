@@ -1,6 +1,6 @@
 package udomsilp.pannatat.lab3;
 import java.util.Scanner;
-    public class NumberGuessGame {
+    public class NumberGuessingGame {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         final int MIN = 1;
@@ -17,9 +17,9 @@ import java.util.Scanner;
                 if (guess == answer) {
                     System.out.println("Congratulations!"); 
                     if (i == 1) {
-                        System.out.println("You have tried " + i + " time.");
+                        System.out.println("You have tried " + i + " time");
                     }else {
-                        System.out.println("You have tried " + i + " times.");
+                        System.out.println("You have tried " + i + " times");
                     }
                 System.exit(0);}
                 else if (guess < answer) {
@@ -29,7 +29,7 @@ import java.util.Scanner;
                 }
             }
             while (i < MAX_TRIES);
-            System.out.println("You have tried " + i + " times." + "\n" + "You ran out of guesses." + "The answer is " + answer);
+            System.out.println("You have tried " + i + " times. " + "You ran out of guesses" +"\n" + "The answer is " + answer);
         }
         else if (args.length == 1) {
             int number = Integer.parseInt(args[0]);
@@ -41,9 +41,9 @@ import java.util.Scanner;
                 if (guess == number) {
                     System.out.println("Congratulations!");
                     if (i == 1) {
-                        System.out.println("You have tried " + i + " time.");
+                        System.out.println("You have tried " + i + " time");
                     }else {
-                        System.out.println("You have tried " + i + " times.");
+                        System.out.println("You have tried " + i + " times");
                     }
                     System.exit(0);}
                 else if (guess < number) {
@@ -53,7 +53,7 @@ import java.util.Scanner;
                 }
             }
             while (i < MAX_TRIES);
-            System.out.println("You have tried " + i + " times." + "\n" + "You ran out of guesses." + "The answer is " + number);
+            System.out.println("You have tried " + i + " times. " + "You ran out of guesses"+ "\n" + "The answer is " + number);
         }else {
             System.err.println("Error.");
         }
