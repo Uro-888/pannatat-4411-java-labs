@@ -1,5 +1,6 @@
 /**
- * ConfigurableNumberGuessingGame let the user choose the min,max and guessround of the game then guess.
+ * ConfigurableNumberGuessingGame let the user choose the min,max and guessround
+ * of the game then guess.
  *
  * Author: Pannatat Udomsilp
  * ID: 693040441-1
