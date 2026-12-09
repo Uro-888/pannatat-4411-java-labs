@@ -1,3 +1,12 @@
+/**
+ * NumberGuessingGames lets the user play a number guessing game again if the player type y or Y
+ * then the user can choose the max,min number and guessround then play.
+ *
+ * Author: Pannatat Udomsilp
+ * ID: 693040441-1
+ * Sec: 2
+ * Last updated: 2026-12-09
+ */
 package udomsilp.pannatat.lab3;
 
 import java.util.Scanner;
