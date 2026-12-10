@@ -14,12 +14,15 @@ public class NumberGuessingMethodGame {
     }
 
     public static int genAnswer(String[] args) {
-        int userAnswer;
+        int userAnswer = 0;
         if (args.length == 1) {
             userAnswer = Integer.parseInt(args[0]);
 
-        } else {
+        } else if (args.length == 0) {
             userAnswer = MIN + (int) (Math.random() * (MAX - MIN + 1));
+        } else {
+            System.err.println("Error");
+            System.exit(1);
         }
         return userAnswer;
     }
