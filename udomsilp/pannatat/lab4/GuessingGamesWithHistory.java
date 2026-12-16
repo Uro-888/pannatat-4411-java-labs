@@ -144,7 +144,7 @@ public class GuessingGamesWithHistory {
             guesses[i - 1] = guess;
         } while (i < maxTries);
         printResult(correct, i, answer);
-        int[] copyGuesses = Arrays.copyOf(guesses,i);
+        int[] copyGuesses = Arrays.copyOf(guesses, i);
         System.out.println("Your guesses from lowest to highest: " + Arrays.toString(sortAscending(copyGuesses)));
         return guesses;
     }
@@ -159,13 +159,14 @@ public class GuessingGamesWithHistory {
     public static void lookUpGuess(int[] guesses) {
         int index;
         System.out.print("Enter a guess number to see it (1-" + guesses.length + "):");
-            index = input.nextInt();
-            if (index < 1 || index > guesses.length) {
-                System.out.println("The guess number must be between 1 and " + guesses.length);
-            }else {
+        index = input.nextInt();
+        if (index < 1 || index > guesses.length) {
+            System.out.println("The guess number must be between 1 and " + guesses.length);
+        } else {
             System.out.println("Guess " + index + ": " + guesses[index - 1]);
         }
     }
+
     public static void reviewGuesses(int[] guesses) {
         boolean answer = true;
         do {
