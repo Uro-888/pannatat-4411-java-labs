@@ -66,7 +66,7 @@ public class GuessingGamesWithMethods {
         }
     }
      /**
-     * print the result when the game end.
+     * set the min and max and maximum of tries.
      */
     public static void configure() {
         System.out.print("Enter the min value:");
