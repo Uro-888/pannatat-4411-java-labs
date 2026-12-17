@@ -3,17 +3,32 @@ package udomsilp.pannatat.lab4;
 import java.util.Arrays;
 import java.util.Scanner;
 
+/**
+ * GuessingGamesWithHistory is the guessing game that show the history of guess
+ * from last game.
+ *
+ * @author Pannatat Udomsilp
+ * @version 1.0
+ */
 public class GuessingGamesWithHistory {
     static int min;
     static int max;
     static int maxTries;
     static Scanner input = new Scanner(System.in);
 
+    /**
+     * main method that run the program.
+     *
+     * @param input from user
+     */
     public static void main(String[] args) {
         configure();
         playGames(args);
     }
 
+    /**
+     * set the min and max and maximum of tries.
+     */
     public static void configure() {
         System.out.print("Enter the min value:");
         min = input.nextInt();
@@ -34,6 +49,12 @@ public class GuessingGamesWithHistory {
         } while (maxTries <= 0);
     }
 
+    /**
+     * genanswer from input.
+     *
+     * @param input from user
+     * @return the answer of the game
+     */
     public static int genAnswer(String[] args) {
         int userAnswer = 0;
         if (args.length == 1) {
@@ -48,6 +69,11 @@ public class GuessingGamesWithHistory {
         return userAnswer;
     }
 
+    /**
+     * read the guess when user input guess.
+     *
+     * @return the guess from user
+     */
     public static int readGuess() {
         int guess;
         do {
@@ -60,6 +86,13 @@ public class GuessingGamesWithHistory {
         return guess;
     }
 
+    /**
+     * check the answer that are correct or not.
+     *
+     * @param the    guess from user
+     * @param answer from genanswer
+     * @return the value true or false
+     */
     public static boolean checkGuess(int guess, int answer) {
         if (guess == answer) {
             System.out.println("Congratulations!");
@@ -73,6 +106,13 @@ public class GuessingGamesWithHistory {
         }
     }
 
+    /**
+     * print the result when the game end.
+     *
+     * @param the boolean value from checkguess
+     * @param the number of times that user guess
+     * @param the answer from genanswer
+     */
     public static void printResult(boolean correct, int numTries, int answer) {
         if (correct == true) {
             if (numTries == 1) {
@@ -86,6 +126,11 @@ public class GuessingGamesWithHistory {
         }
     }
 
+    /**
+     * method that let the player choose to playagain or not.
+     *
+     * @return the value true or false
+     */
     public static boolean playAgain() {
         System.out.print("Want to play again (Y or y):");
         String playAgain = input.next();
@@ -96,6 +141,14 @@ public class GuessingGamesWithHistory {
         }
     }
 
+    /**
+     * check the answer that equal answer from history or not .
+     *
+     * @param the guess from user
+     * @param the number of times that user tries
+     * @param the guesses from user history
+     * @return the value true or false
+     */
     public static boolean hasGuessed(int[] guesses, int numGuesses, int guess) {
         for (int i = 0; i < numGuesses; i++) {
             if (guesses[i] == guess) {
@@ -105,6 +158,12 @@ public class GuessingGamesWithHistory {
         return false;
     }
 
+    /**
+     * sort the array from min to max.
+     *
+     * @param values the array to check
+     * @return the array that already sort
+     */
     public static int[] sortAscending(int[] values) {
         int lastIndex = values.length - 1;
         for (int lastplace = lastIndex; lastplace >= 1; lastplace--) {
@@ -120,6 +179,12 @@ public class GuessingGamesWithHistory {
         return values;
     }
 
+    /**
+     * method that assemble other method that important to play game.
+     *
+     * @param the answer of the game
+     * @return the array that are not sort
+     */
     public static int[] playGame(int answer) {
         System.out.println("Welcome to a number guessing game!");
         int i = 0;
@@ -149,6 +214,11 @@ public class GuessingGamesWithHistory {
         return guesses;
     }
 
+    /**
+     * show all guess from history.
+     *
+     * @param values the array of the guesses
+     */
     public static void displayGuesses(int[] guesses) {
         for (int i = 0; i < guesses.length; i++) {
             System.out.println("Guess " + (i + 1) + ": " + guesses[i]);
@@ -156,6 +226,11 @@ public class GuessingGamesWithHistory {
 
     }
 
+    /**
+     * show only guess that user want to know.
+     *
+     * @param values the array of the guesses
+     */
     public static void lookUpGuess(int[] guesses) {
         int index;
         System.out.print("Enter a guess number to see it (1-" + guesses.length + "):");
@@ -167,6 +242,11 @@ public class GuessingGamesWithHistory {
         }
     }
 
+    /**
+     * method that let the player choose the option.
+     *
+     * @param values the array of the guesses
+     */
     public static void reviewGuesses(int[] guesses) {
         boolean answer = true;
         do {
@@ -183,6 +263,11 @@ public class GuessingGamesWithHistory {
         } while (answer == true);
     }
 
+    /**
+     * big method that assemble other method and method playagain.
+     *
+     * @param the input from user
+     */
     public static void playGames(String[] args) {
         int trueAnswer = genAnswer(args);
         int[] guesses = playGame(trueAnswer);
