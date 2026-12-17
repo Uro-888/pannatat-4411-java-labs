@@ -2,17 +2,37 @@ package udomsilp.pannatat.lab4;
 
 import java.util.Scanner;
 
+/**
+ * GuessingGamesWithMethods is the guessinggame that you can play again by input
+ * y or Y.
+ *
+ * @author Pannatat Udomsilp
+ * @version 1.0
+ */
+
 public class GuessingGamesWithMethods {
     static int min;
     static int max;
     static int maxTries;
     static Scanner input = new Scanner(System.in);
 
+    /**
+     * main mathod that run the program.
+     *
+     * @param input from user
+     */
     public static void main(String[] args) {
         configure();
         playGames(args);
     }
 
+    /**
+     * check the answer that are correct or not.
+     *
+     * @param the    guess from user
+     * @param answer from genanswer
+     * @return the value true or false
+     */
     public static boolean checkGuess(int guess, int answer) {
         if (guess == answer) {
             System.out.println("Congratulations!");
@@ -26,6 +46,13 @@ public class GuessingGamesWithMethods {
         }
     }
 
+    /**
+     * print the result when the game end.
+     *
+     * @param the boolean value from checkguess
+     * @param the number of times that user guess
+     * @param the answer from genanswer
+     */
     public static void printResult(boolean correct, int numTries, int answer) {
         if (correct == true) {
             if (numTries == 1) {
@@ -38,7 +65,9 @@ public class GuessingGamesWithMethods {
                     "You have tried " + numTries + " times. You ran out of guesses" + "\n" + "The answer is " + answer);
         }
     }
-
+     /**
+     * print the result when the game end.
+     */
     public static void configure() {
         System.out.print("Enter the min value:");
         min = input.nextInt();
@@ -58,7 +87,12 @@ public class GuessingGamesWithMethods {
             }
         } while (maxTries <= 0);
     }
-
+/**
+     * genanswer from input.
+     *
+     * @param input from user
+     * @return the answer of the game
+     */
     public static int genAnswer(String[] args) {
         int userAnswer = 0;
         if (args.length == 1) {
@@ -72,7 +106,11 @@ public class GuessingGamesWithMethods {
         }
         return userAnswer;
     }
-
+/**
+     * read the guess when user input guess.
+     *
+     * @return the guess from user
+     */
     public static int readGuess() {
         int guess;
         do {
@@ -84,7 +122,11 @@ public class GuessingGamesWithMethods {
         } while (guess < min || guess > max);
         return guess;
     }
-
+/**
+     * method that assemble other method that important to play game.
+     *
+     * @param the answer of the game
+     */
     public static void playGame(int answer) {
         System.out.println("Welcome to a number guessing game!");
         int i = 0;
@@ -99,7 +141,11 @@ public class GuessingGamesWithMethods {
         } while (i < maxTries);
         printResult(correct, i, answer);
     }
-
+/**
+     * method that let the player choose to playagain or not.
+     *
+     * @return the value true or false
+     */
     public static boolean playAgain() {
         System.out.print("Want to play again (Y or y):");
         String playAgain = input.next();
@@ -109,7 +155,11 @@ public class GuessingGamesWithMethods {
             return false;
         }
     }
-
+/**
+     * big method that assemble other method and method playagain.
+     *
+     * @param the input from user
+     */
     public static void playGames(String[] args) {
         int trueAnswer = genAnswer(args);
         playGame(trueAnswer);
