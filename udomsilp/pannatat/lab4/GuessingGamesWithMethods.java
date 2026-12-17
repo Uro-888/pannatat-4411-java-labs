@@ -65,7 +65,8 @@ public class GuessingGamesWithMethods {
                     "You have tried " + numTries + " times. You ran out of guesses" + "\n" + "The answer is " + answer);
         }
     }
-     /**
+
+    /**
      * set the min and max and maximum of tries.
      */
     public static void configure() {
@@ -87,7 +88,8 @@ public class GuessingGamesWithMethods {
             }
         } while (maxTries <= 0);
     }
-/**
+
+    /**
      * genanswer from input.
      *
      * @param input from user
@@ -106,7 +108,8 @@ public class GuessingGamesWithMethods {
         }
         return userAnswer;
     }
-/**
+
+    /**
      * read the guess when user input guess.
      *
      * @return the guess from user
@@ -122,7 +125,8 @@ public class GuessingGamesWithMethods {
         } while (guess < min || guess > max);
         return guess;
     }
-/**
+
+    /**
      * method that assemble other method that important to play game.
      *
      * @param the answer of the game
@@ -141,7 +145,8 @@ public class GuessingGamesWithMethods {
         } while (i < maxTries);
         printResult(correct, i, answer);
     }
-/**
+
+    /**
      * method that let the player choose to playagain or not.
      *
      * @return the value true or false
@@ -155,7 +160,8 @@ public class GuessingGamesWithMethods {
             return false;
         }
     }
-/**
+
+    /**
      * big method that assemble other method and method playagain.
      *
      * @param the input from user
