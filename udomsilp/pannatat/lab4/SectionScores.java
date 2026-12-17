@@ -4,6 +4,14 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Scanner;
 
+/**
+ * SectionScore let the user build matrix that have row as a section and column
+ * as a scores.
+ *
+ * @author Pannatat Udomsilp
+ * @version 1.0
+ */
+
 public class SectionScores {
     static Scanner input = new Scanner(System.in);
     static int numSecs;
@@ -13,6 +21,11 @@ public class SectionScores {
         printReport(scores);
     }
 
+    /**
+     * read the data if something error or not and let the user input scores.
+     *
+     * @return the matrix of sectionscore
+     */
     public static int[][] readScores() {
         System.out.print("Enter the number of sections: ");
         numSecs = input.nextInt();
@@ -39,6 +52,12 @@ public class SectionScores {
         return matrix;
     }
 
+    /**
+     * calculate average of each section.
+     *
+     * @param array of scores of each section
+     * @return the average
+     */
     public static double calculateAverage(int[] sectionScores) {
         double sum = 0;
         for (int i = 0; i < sectionScores.length; i++) {
@@ -48,6 +67,11 @@ public class SectionScores {
         return average;
     }
 
+    /**
+     * show the average and highest score.
+     *
+     * @param values the array of scores
+     */
     public static void printReport(int[][] scores) {
         for (int i = 1; i <= numSecs; i++) {
             System.out.print("Section " + i + ": ");
