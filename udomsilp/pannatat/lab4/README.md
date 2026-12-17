@@ -26,4 +26,4 @@ Answer honestly. Your answers do not change your score, and we will not use them
 If yes, write the name of the AI tool and the methods or lines that it wrote: ___
 
 2. Which part of your code are you least sure that you can explain?
-Answer : Every loop
+Answer : Every loop.
